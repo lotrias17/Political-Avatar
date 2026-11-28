@@ -1,0 +1,523 @@
+{
+  "app": {
+    "skip": "Skip to content",
+    "title": "Political Avatar",
+    "tabs": {
+      "start": "Start",
+      "results": "Results",
+      "positions": "Positions",
+      "bills": "Bills",
+      "how": "How it works",
+      "simulation": "Simulation"
+    },
+    "theme": "Theme: {{theme}}. Switch to {{next}}",
+    "themes": {
+      "system": "system",
+      "light": "light",
+      "dark": "dark"
+    },
+    "language": "Language",
+    "error": "Something went wrong: {{error}}. Is the Python server running?",
+    "loading": "Loading…",
+    "building": "Building your avatar…",
+    "country": "Country"
+  },
+  "start": {
+    "title": "Build your political avatar",
+    "intro": "Your avatar learns your values, then shows where you stand, which parties in {{country}} are closest to you, and how it would vote on bills on your behalf. Your answers are kept only in your browser; the server works out your results and stores nothing.",
+    "existing": "You already have an avatar.",
+    "seeResults": "See your results",
+    "startOver": "Start over",
+    "howToStart": "How to start",
+    "quick": {
+      "title": "Quick quiz",
+      "meta": "{{count}} statements · about 5 minutes",
+      "text": "Rate how much you agree with each statement."
+    },
+    "extended": {
+      "title": "Extended quiz",
+      "meta": "{{count}} statements · stop whenever you like",
+      "text": "Statements from mild to extreme pin your position down much more precisely."
+    },
+    "ideology": {
+      "title": "Start from an ideology",
+      "meta": "{{count}} ideologies · refine it later",
+      "text": "Pick the family closest to you, then an ideology."
+    },
+    "random": {
+      "title": "Random person",
+      "meta": "For testing · {{count}} statements",
+      "text": "A simulated person answers the extended quiz; see how close the estimate gets.",
+      "busy": "Generating…",
+      "link": "For testing: generate a random person"
+    },
+    "credit": {
+      "title": "Inspired by Augmented Democracy",
+      "text": "This project builds on César Hidalgo's idea of <b>Augmented Democracy</b>: a democracy where people can be represented directly by personalised digital twins that learn their views and help them take part in far more decisions than anyone has time for. The goal isn't to hand politics to algorithms, but to expand how much each person can participate.",
+      "link": "Learn more at augmenteddemocracy.com ↗",
+      "short": "Inspired by César Hidalgo's idea of digital twins that help citizens take part in more decisions."
+    },
+    "picker": {
+      "title": "Start from an ideology",
+      "hint": "Choose a family, then an ideology.",
+      "families": "Families"
+    },
+    "adaptive": {
+      "title": "Adaptive quiz",
+      "meta": "About {{count}} statements · recommended",
+      "text": "Each statement is chosen from your earlier answers: it asks what best narrows down where you stand, one slider at a time. About a third of the extended quiz, with most of its precision."
+    },
+    "introShort": "Answer a quiz; your avatar shows where you stand, which parties match you, and how it would vote.",
+    "quiz": {
+      "title": "Take the quiz",
+      "text": "Rate statements from agree to disagree. Pick a length:"
+    },
+    "modes": {
+      "core": {
+        "title": "Quick",
+        "meta": "{{count}} statements · ~5 min"
+      },
+      "adaptive": {
+        "title": "Adaptive",
+        "meta": "~{{count}} statements · picks the most useful next"
+      },
+      "extended": {
+        "title": "Extensive",
+        "meta": "{{count}} statements · most precise"
+      }
+    },
+    "finishAnytime": "You can finish at any question.",
+    "morePrecise": "Answering more makes the result more precise."
+  },
+  "quiz": {
+    "backToStart": "Back to start",
+    "progress": "Statement {{current}} of {{total}}",
+    "progressLabel": "Quiz progress",
+    "agreeGroup": "How much do you agree?",
+    "previous": "Previous question",
+    "skip": "Skip",
+    "finish": "Finish now ({{count}} answered)",
+    "scoring": "Scoring…",
+    "loading": "Loading statements…",
+    "extendedNote": "The extended quiz mixes mild and extreme statements: where your agreement stops tells the avatar how far along each axis you are. Finish whenever you like; more answers make the result more precise.",
+    "exit": "Exit",
+    "finishAnytime": "Keys: 1–5 answer · S skip · B previous · F finish now · Esc exit. You can finish at any time.",
+    "exitTitle": "Exit the quiz?",
+    "exitText_one": "Your {{count}} answer will be lost.",
+    "exitText_other": "Your {{count}} answers will be lost.",
+    "keepGoing": "Keep going",
+    "finishInstead": "See results instead",
+    "exitConfirm": "Exit and discard"
+  },
+  "results": {
+    "title": "Your political avatar",
+    "startedFrom": "Started from {{ideology}}.",
+    "answered": "{{answered}} of {{total}} statements answered ({{set}} quiz).",
+    "sets": {
+      "core": "quick",
+      "extended": "extended",
+      "adaptive": "adaptive"
+    },
+    "newRandom": "New random person",
+    "reviewPositions": "Review positions",
+    "compass": "Political compass",
+    "compassNote": "Horizontal: Economic. Vertical: Civil (Liberty vs Authority). The other axes are compared one by one below. Dots are the parties in parliament, in their usual colours; lines join you to your three best matches (only those above 0). The nearest dot isn't always your best match: the compass flattens many sliders into two, and the match uses all of them plus your positions. The cloud around each party shows where its members sit, wider for divided and bigger parties, with a moderate wing leaning towards the centre. Click a party's dot, or pick parties below, to highlight them on the compass and the Development scale; click again to deselect, or click an empty spot to clear. Quadrant colours follow the classic Political Compass.",
+    "ideologies": "Closest ideologies",
+    "random": {
+      "title": "Random person: how close did the estimate get?",
+      "why": "This avatar was built by a simulated person, not you. Because their true position is known, this box shows how accurately the quiz recovered it.",
+      "text": "A simulated person based on <b>{{ideology}}</b>, with individual variation and a yes-saying bias of {{bias}}, answered all {{count}} statements. Mean error over the {{sliders}} sub-sliders: <b>{{error}}</b>.",
+      "axis": "true {{truth}} · estimated {{estimate}}"
+    },
+    "values": "Your values",
+    "parties": "How much you identify with each party",
+    "fewOpinions": "You gave few opinions, so this mostly reflects how you differ from the national average by staying neutral.",
+    "partiesNote": "Compared with the national average (weighted by votes): do you lean the same way as each party? From −1 to +1: +1 = same direction and strength, 0 = unrelated, −1 = opposite.",
+    "notInParliament": "Not in parliament",
+    "noSeats": "no seats",
+    "estimate": "~ est.",
+    "estimateTitle": "Position hand-estimated, not from the expert survey",
+    "match": "{{name}}: match {{pct}}",
+    "valuesPositions": "Values {{values}} · Positions {{positions}}",
+    "topParties": "Closest parties",
+    "redLines": "⛔ Crosses your red lines: {{topics}}",
+    "showComparison": "Show detailed comparison with parties",
+    "hideComparison": "Hide detailed comparison",
+    "showSliders": "Expand for details (21 sliders)",
+    "hideSliders": "Show only the 5 axes",
+    "showFewerParties": "Show only the top {{count}}",
+    "compassShort": "Economic (left–right) × Civil (liberty–authority). Lines join you to your best matches.",
+    "showAllSeated": "All {{count}} parties in parliament",
+    "showUnseated": "Parties not in parliament ({{count}})",
+    "hideUnseated": "Hide parties not in parliament",
+    "seats_one": "{{count}} seat",
+    "seats_other": "{{count}} seats",
+    "partiesShort": "Party match",
+    "ideologiesNote": "How close your sliders are to each ideology's typical position, from −1 to +1: +1 = identical, 0 = halfway, −1 = every slider at the opposite end.",
+    "showAllIdeologies": "All {{count}} ideologies",
+    "showTopIdeologies": "Only the top {{count}}",
+    "valuesNote": "Each broad axis is the average of its sliders; the bar shows how far you lean to each pole, and the label names your position. Expand for the 21 detailed sliders. The label is Moderate between 45% and 55%, and gets stronger every 15% towards a pole (55–70%, 70–85%, 85–100%).",
+    "showExamples": "See examples",
+    "hideExamples": "Hide examples",
+    "ratherThan": "rather than {{option}}",
+    "noExamples": "No clear example: you sit near the middle here.",
+    "openTopic": "Open this topic in Positions",
+    "statedTitle": "You set this yourself",
+    "partiesTab": "Parties",
+    "ideologiesTab": "Ideologies"
+  },
+  "compass": {
+    "top": "Authority",
+    "bottom": "Liberty",
+    "left": "Left (equality)",
+    "right": "Right (markets)",
+    "you": "You",
+    "label": "Political compass. You: economic {{x}}, social {{y}}.",
+    "party": "{{party}}: match {{pct}}. Show the range of positions inside the party",
+    "development": "It cuts across left and right, so it's shown on its own scale instead of on the compass. The person icon is you; only the largest parties and your best matches are labelled (hover a dot for the rest).",
+    "developmentLabel": "{{axis}}: you {{value}}, from {{negative}} (−1) to {{positive}} (+1)",
+    "selector": "Highlight parties:",
+    "clear": "Clear",
+    "more": "More parties (not in parliament)",
+    "developmentShort": "— not on the compass."
+  },
+  "positions": {
+    "title": "Positions",
+    "intro": "Your avatar's position on every topic, inferred from your values. Rate any option yourself to override it, set how much you care, and choose how much your avatar may decide alone.",
+    "categories": "Topic categories",
+    "topics": "{{category}} topics",
+    "avatar": "Avatar: {{option}}",
+    "reset": "Reset to avatar's estimate",
+    "choice": "Your avatar's choice",
+    "sameAsCurrent": "Same as the current law in {{country}}.",
+    "currentIs": "Current law in {{country}}: {{option}}.",
+    "basedOnYou": " Based on your own ratings.",
+    "inferred": " Inferred from your values; rate options below to change it.",
+    "care": "How much you care",
+    "careNote": "1 = barely · 5 = top priority. Decides trade-offs in bills that touch several laws.",
+    "whoVotes": "Who votes",
+    "chosen": "✓ Avatar's choice",
+    "current": "Current law in {{country}}",
+    "explicitOnly": "explicit only",
+    "explicitOnlyTitle": "Never inferred from your sliders; only if you rate it",
+    "stanceGroup": "Your stance on {{option}}",
+    "removeRating": "Click again to remove your rating",
+    "removeChoice": "Click again to go back to the default",
+    "defaultNote": "Dashed = default until you choose.",
+    "source": {
+      "you": "you",
+      "learned": "learned from your votes",
+      "inferred": "inferred"
+    },
+    "confidence": {
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "low": "Low confidence"
+    },
+    "confidenceHelp": "How sure the avatar is here: higher if you rated options or approved its votes on this topic; lower if it relies on few quiz answers, its top options are close, or you overrode it.",
+    "suggestion": "Suggested for this topic: {{mode}}.",
+    "useSuggestion": "Use it",
+    "redLineOff": "Make this a red line",
+    "redLineOn": "⛔ Red line (click to remove)",
+    "redLineHelp": "A dealbreaker: any bill that makes this topic worse for you gets NO, whatever else it contains, and parties whose choice here you disapprove of get a lower match.",
+    "overBudget": "Not enough care points: lower another topic first.",
+    "budget": "Care points used: {{used}} of {{total}}. Each topic costs its importance squared (1, 4, 9, 16, 25).",
+    "legendNote": "Dashed = your avatar's own estimate; a filled button = your rating. Green frame = current law.",
+    "avatarValue": "Avatar: {{value}}",
+    "avatarValueHelp": "The avatar's own estimate from your sliders, from −2 to +2, before rounding.",
+    "introShort": "Your avatar's choice on every topic. Rate options to override it.",
+    "resetShort": "Reset",
+    "points": "{{used}}/{{total}} care points",
+    "useSuggestionShort": "Suggested: {{mode}}",
+    "chosenShort": "✓ Avatar",
+    "currentShort": "Current law",
+    "showDescription": "Show description",
+    "budgetFull": "Out of care points: lower another topic to raise this one.",
+    "progress": "On paper: from {{from}} towards {{to}}",
+    "progressHelp": "The law sits part of the way between these two options.",
+    "enforcement": "Applied in practice (the rest is closer to {{fallback}})",
+    "budgetTradeoff": "To make one topic a top priority, you have to care less about others.",
+    "track": {
+      "you": "Your sliders",
+      "chosen": "Your avatar's choice",
+      "law": "Law in {{country}}",
+      "paper": "Law on paper in {{country}}",
+      "slider": "Slider: {{slider}}",
+      "alsoSlider": "Also: {{slider}} ({{weight}}% weight)"
+    },
+    "differsTitle": "Your avatar's choice differs from the current law in {{country}}",
+    "lawShort": "law",
+    "fit": "{{slider}}: option {{option}}, you {{yours}}",
+    "showSliders": "Show sliders",
+    "hideSliders": "Hide sliders"
+  },
+  "delegation": {
+    "auto": {
+      "label": "Avatar votes",
+      "text": "Your avatar casts votes on bills in this area by itself, without asking. Best for topics you care little about and where its choices match yours."
+    },
+    "copilot": {
+      "label": "Avatar drafts",
+      "text": "Your avatar prepares a vote and explains why, but nothing is cast until you approve or change it. The safe default."
+    },
+    "manual": {
+      "label": "Only me",
+      "text": "Your avatar never votes here; it only shows what it would suggest. Use this for your red lines and the topics you want to decide yourself."
+    }
+  },
+  "bills": {
+    "title": "Bill Inbox",
+    "intro": "How your avatar would vote on example bills, compared with current law in {{country}}. It votes YES when a bill moves the law somewhere you like more than today, even if it isn't your ideal.",
+    "choices": {
+      "YES": "YES",
+      "NO": "NO",
+      "ABSTAIN": "ABSTAIN"
+    },
+    "modes": {
+      "auto": "Cast automatically",
+      "copilot": "Draft — awaiting your approval",
+      "manual": "Not cast — you decide"
+    },
+    "wayThere": "{{pct}}% of the way",
+    "improvement": "Improvement over status quo {{score}}",
+    "suggest": "(avatar would suggest {{choice}})",
+    "learnIntro": "Cast your own vote on any bill. If you agree with your avatar it gains confidence; if you disagree, it adjusts its estimates so it would vote like you, and after repeated disagreements in the same direction it nudges your sliders too. Your own ratings are never changed. Click your vote again to withdraw it and undo what it learned.",
+    "avatarVote": "Your avatar's vote",
+    "yourVote": "Your vote:",
+    "withdraw": "Click again to withdraw your vote and undo what the avatar learned",
+    "approved": "You agreed with your avatar.",
+    "overrode": "You overrode your avatar (it said {{avatar}}).",
+    "learned": "It adjusted its estimates on: {{topics}}.",
+    "notLearned": "Your own ratings decide these topics, so it only logged your vote; change them in Positions if your view has changed.",
+    "drifted": "You disagreed the same way before, so it also nudged your sliders: {{sliders}}.",
+    "redLine": "⛔ Crosses your red line on: {{topics}}, so your avatar votes NO.",
+    "introShort": "Your avatar's votes on example bills. Cast your own vote to teach it.",
+    "realBill": "Real bill",
+    "redLineShort": "⛔ Crosses a red line",
+    "details": "Details",
+    "openDetails": "{{bill}}: details",
+    "whatChanges": "Which way it pushes the law",
+    "howModelled": "How this is modelled",
+    "budget": "Budget impact",
+    "costValue": "{{value}}% of GDP a year",
+    "costEffect": "{{value}} on your avatar’s score",
+    "costHelp": "A rough yearly net cost to the state (spending minus revenue), from typical figures (e.g. public pensions about 12% of GDP, healthcare about 7%, defence 1–5%). It counts against costly bills, and in favour of ones that save money, in proportion to your Fiscal policy slider: fully for a balanced-budget view, half at the centre, not at all for a public-spending view. An estimate for comparing bills, not a forecast.",
+    "pros": "In favour",
+    "cons": "Against",
+    "examples": "Example bills",
+    "parliament": "Parliament",
+    "predicted": "If each party voted with its avatar:",
+    "realVote": "Actual vote ({{result}}, {{date}}):",
+    "results": {
+      "approved": "approved",
+      "rejected": "rejected"
+    },
+    "sources": "Sources",
+    "costLevels": {
+      "negligible": "Budget: negligible",
+      "low": "Costs a little",
+      "medium": "Costs a lot",
+      "high": "Very costly",
+      "saves_low": "Saves a little",
+      "saves_medium": "Saves a lot",
+      "saves_high": "Saves a great deal"
+    },
+    "pushes": "pushes {{pct}}% of the way from {{from}} towards {{to}}; the law stays {{from}}",
+    "switches": "changes the law from {{from}} to {{to}}",
+    "directionHelpLabel": "What does this mean?",
+    "directionHelp": "The app describes the law with a few options per topic (e.g. Social Insurance, Expanded Welfare State). Most real bills are much smaller than a switch between two options, so a bill is modelled as a push in a direction: \"10% of the way towards Expanded Welfare State\" means a small step in that direction, not that the law becomes an expanded welfare state. Your avatar scores the bill by how much it likes that direction, scaled by the size of the step.",
+    "months": "Months",
+    "count_one": "{{count}} bill",
+    "count_other": "{{count}} bills",
+    "noneThisMonth": "No real bills voted this month yet",
+    "examplesNote": "Hypothetical bills to test your avatar; not real votes."
+  },
+  "how": {
+    "title": "How it works",
+    "intro": "Inspired by César Hidalgo's idea of <a>Augmented Democracy</a>: each person trains a digital twin that can give an opinion or vote on their behalf. This page describes every step from your answers to your avatar's votes, and all the data behind it, so you can check and challenge it.",
+    "values": {
+      "title": "1. Your values: {{axes}} axes, {{sliders}} sliders",
+      "text": "Each broad axis is the average of a few detailed sliders. Every slider runs from −1 to +1 between two poles; the left pole is always the Equality / Liberty / Progress / Globe / Sustainability side.",
+      "axis": "Axis",
+      "slider": "Slider",
+      "left": "Left pole (−1)",
+      "right": "Right pole (+1)",
+      "labelsTitle": "Labels for each position",
+      "labelsText": "The label next to each axis depends on how far you lean towards the stronger pole: Moderate between 45% and 55%, then a stronger label every 15%. Left columns lean to the first pole, right columns to the second."
+    },
+    "scoring": {
+      "title": "2. Scoring your answers",
+      "quick": "<b>Quick quiz ({{count}} statements):</b> for each slider, your agreement with statements pushing each way is averaged separately, then combined. Agreeing with everything therefore cancels out instead of pushing you towards whichever side has more statements.",
+      "extended": "<b>Extended quiz ({{count}} statements):</b> each slider has statements from mild (most people agree) to extreme (only the committed agree). The score is the position that best explains where your agreement stops, assuming agreement follows tanh({{slope}} × (position − extremity)). A slider uses this model once your answers cover at least {{levels}} extremity levels. In simulations with known positions this roughly halves the error of the quick quiz and avoids squeezing strong views towards the centre."
+    },
+    "positions": {
+      "title": "3. Positions and votes",
+      "text": "Every topic (e.g. Rights of Women, Foreign Policy) has options placed on the sliders it depends on. Your avatar rates each option from −2 to +2 by how close it is to you, and prefers the best one. Options that remove basic rights (e.g. secret police, one-party rule) are only inferred if your Civil axis is clearly authoritarian; historical ones like slavery never are. Anything you rate yourself overrides the estimate.",
+      "votes": "On a bill, the avatar compares the bill's outcome with the current law in {{country}}: it votes YES when the change moves towards options you like more, weighted by how much you care about each topic, and abstains when the improvement is under ±{{threshold}} times the bill's size (a bill moving a law 20% of the way only needs ±{{threshold}} × 0.2). The current law counts as it really is: part of the way to another option, or only partly applied in practice (shown on the Positions page)."
+    },
+    "matching": {
+      "title": "4. Party matching",
+      "text": "Both you and each party are measured as a deviation from the national average (weighted by votes in the last election). The match is mostly whether you lean the same way, with {{strength}} for leaning with similar strength. Sliders count more the more strongly you hold them (minimum weight {{floor}}), and each broad axis counts equally. The same is done for positions; topics where every party agrees are skipped."
+    },
+    "parties": {
+      "title": "Parties in {{country}} ({{count}})",
+      "note": "Positions come from the 2024 Chapel Hill Expert Survey where available (converted to our sliders); the rest are hand estimates from programmes and Wikipedia, marked \"estimate\". Cohesion = 1 − average internal dissent (CHES) ÷ 10.",
+      "party": "Party",
+      "seatsVotes": "Seats / votes",
+      "positions": "Positions",
+      "cohesion": "Cohesion",
+      "source": "Source",
+      "estimate": "estimate",
+      "ches": "CHES 2024",
+      "unknown": "Unknown: {{list}}"
+    },
+    "ideologies": {
+      "title": "Ideologies ({{count}})",
+      "note": "Hand-placed from each ideology's standard definition, not measured. Single-issue ideologies sit at the centre on the axes they don't speak to.",
+      "ideology": "Ideology",
+      "family": "Family",
+      "positions": "Positions",
+      "defining": "Defining positions",
+      "also": "also: {{list}}"
+    },
+    "currentLaw": {
+      "title": "Current law in {{country}} ({{count}} topics)",
+      "note": "Best-effort mapping of present-day law onto our topics; some are uncertain."
+    },
+    "legend": "Mini bars, left to right: {{list}}.",
+    "limitations": {
+      "title": "Known limitations",
+      "items": [
+        "Ideology and option positions are hand-placed, and the extended quiz's response curve is assumed, not fitted to real respondents.",
+        "The expert survey has no questions on technology or freedom of speech; those party values are estimated from programmes or approximated.",
+        "Party positions on specific topics are mostly inferred from their sliders, not from voting records.",
+        "Small parties' positions are hand estimates and less reliable."
+      ]
+    },
+    "learning": {
+      "title": "5. Learning from your votes",
+      "text": "When you vote on a bill yourself, agreeing with your avatar raises its confidence on those topics. Disagreeing shifts its inferred ratings of the options the bill moves between, by the smallest equal amount that makes it vote like you (never your own ratings). If you later disagree the same way on a slider again, that slider moves by {{step}}. Every vote is logged with exactly what it changed, so withdrawing it undoes it. Each topic shows a confidence level (from your ratings, how many quiz answers touch it, how clear-cut its top option is, and your vote history) and a suggested voting mode: only you for top-priority topics, the avatar alone when it is confident and you care little, drafts otherwise."
+    }
+  },
+  "simulation": {
+    "title": "Simulation",
+    "intro": "Hundreds of simulated citizens, drawn from opinion blocs built out of the parties of {{country}} and twisted to cut across them, vote on the example bills; the parliament votes too, every party with its own avatar. Simulated citizens are not real people: this shows how the avatars and the current law interact, not public opinion.",
+    "settings": "Simulation settings",
+    "size": "Citizens",
+    "reshuffle": "New random sample",
+    "running": "Simulating…",
+    "map": "Simulated citizens",
+    "mapLabel": "{{n}} simulated avatars on the political compass, in {{groups}} groups.",
+    "mapNote": "Small dots are citizens, coloured by opinion group; letters mark each group's centre; labelled dots are the parties in parliament (click to highlight). The person icon is you.",
+    "groups": "Opinion groups",
+    "groupsNote": "Groups are found automatically: avatars that want the same laws on most topics end up together. They are defined by preferred laws, not by compass position, so they can overlap on the compass. Their purpose is to spot blocs and to find bills every bloc agrees on (a consensus) rather than ones one big bloc pushes through.",
+    "group": "Group {{group}}",
+    "groupParties": "Group {{group}} (mostly {{parties}})",
+    "avatars_one": "{{count}} avatar",
+    "avatars_other": "{{count}} avatars",
+    "yourGroup": "your group",
+    "bills": "Citizens vs. parliament",
+    "billsNote": "A bill passes with more YES than NO votes (abstentions don't count). In parliament, every party votes with its avatar and carries all its seats. Bars: green = YES, red = NO, grey = ABSTAIN.",
+    "citizens": "Simulated citizens",
+    "parliament": "Parliament",
+    "passes": "passes",
+    "fails": "fails",
+    "agree": "Citizens and parliament agree",
+    "disagree": "Citizens and parliament disagree",
+    "bridgingFor": "Consensus: every group for",
+    "bridgingAgainst": "Consensus: every group against",
+    "bridgingHelp": "Every opinion group lands the same way on this bill.",
+    "separation": "{{count}} distinct groups (separation {{value}}; 0 = none, 1 = perfectly distinct).",
+    "noGroups": "No distinct groups: these avatars don't form blocs (separation {{value}}, below 0.10). Expected with uniform random people, whose views are spread evenly.",
+    "groupsPie": "Opinion groups",
+    "partiesPie": "Citizens by closest party",
+    "otherParties": "Others",
+    "archetypes": "Opinion blocs",
+    "archetypesHelp": "How many blocs the population is drawn from.",
+    "cohesion": "Bloc cohesion",
+    "cohesionHelp": "Low: blocs blur into each other. High: tight, distinct blocs.",
+    "polarisation": "Polarisation",
+    "polarisationHelp": "Pushes the blocs away from the national average.",
+    "bias": "Society leans",
+    "biasHelp": "Shift everyone along an axis.",
+    "reset": "Reset settings",
+    "hemicycleTally": "YES – NO · {{abstain}} abstentions",
+    "clickForParliament": "Click to see the vote in parliament.",
+    "openBill": "{{bill}}: show the vote in parliament",
+    "close": "Close",
+    "citizensByGroup": "Simulated citizens",
+    "introShort": "Simulated citizens and the parliament vote on the example bills."
+  },
+  "compare": {
+    "title": "Compare with parties",
+    "views": {
+      "strips": "Axis strips",
+      "spider": "Spider chart",
+      "axes": "Two axes",
+      "heatmap": "Difference table"
+    },
+    "levels": {
+      "broad": "5 axes",
+      "sliders": "21 sliders"
+    },
+    "level": "Detail",
+    "xAxis": "Horizontal:",
+    "yAxis": "Vertical:",
+    "help": {
+      "strips": "One scale per axis, with you (person icon) and every party in parliament. Nothing is averaged together. Highlight parties with the selector below.",
+      "spider": "One spoke per axis, turned towards the pole you lean to: the edge is fully your pole (named in colour), the centre fully the opposite one (greyed), the solid ring is neutral. Parties use the same orientation, so you can compare shapes.",
+      "axes": "Pick any two axes or sliders. Quadrant colours follow the classic Political Compass; the cloud around each party shows where its members sit (a core, a moderate wing leaning towards the country's centre and a smaller radical wing leaning away; wider for divided and bigger parties). Clouds show for highlighted parties, or all when none is, and when you point at a party; lines join you to your best matches. Click a party to highlight it.",
+      "heatmap": "Every party in parliament (or the ones you highlight) on every axis: green cells are close to you, red cells far."
+    },
+    "heatmapLegend": "Green = close to you, yellow = some distance, red = far (1.2 or more apart on the −1 to +1 scale).",
+    "mainAxes": "Main axes",
+    "yourPosition": "Your position",
+    "expand": "⤢ Expand",
+    "collapse": "Close",
+    "clickToExpand": "Click to expand",
+    "clouds": {
+      "title": "Party clouds",
+      "off": "Off",
+      "solid": "Solid",
+      "soft": "Soft"
+    }
+  },
+  "common": {
+    "more": "More"
+  },
+  "ui": {
+    "title": "Appearance",
+    "size": "Text and UI size",
+    "accent": "Accent colour",
+    "intensity": "Colour intensity",
+    "contrast": "Contrast",
+    "density": "Spacing",
+    "reset": "Reset appearance",
+    "hues": {
+      "sky": "Sky",
+      "teal": "Teal",
+      "violet": "Violet",
+      "rose": "Rose",
+      "amber": "Amber",
+      "green": "Green",
+      "brown": "Brown",
+      "indigo": "Indigo"
+    },
+    "contrasts": {
+      "normal": "Normal",
+      "high": "High"
+    },
+    "densities": {
+      "comfortable": "Comfortable",
+      "compact": "Compact"
+    },
+    "background": "Background colour",
+    "tint": "Background strength",
+    "customColour": "Pick any colour",
+    "font": "Font"
+  },
+  "carousel": {
+    "previous": "Previous",
+    "next": "Next"
+  }
+}

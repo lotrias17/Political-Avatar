@@ -1,0 +1,27 @@
+# Locked-down container for sharing the app with friends over Tailscale.
+# Run from the project root:  docker compose -f deploy/compose.yaml up -d --build
+services:
+  avatar:
+    build: ..
+    image: political-avatar
+    container_name: political-avatar
+    restart: unless-stopped
+    # Only the desktop itself can connect; friends come in through `tailscale serve`.
+    ports:
+      - "127.0.0.1:8765:8765"
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    # The app stores nothing; keep container logs small anyway.
+    logging:
+      driver: local
+      options:
+        max-size: 5m

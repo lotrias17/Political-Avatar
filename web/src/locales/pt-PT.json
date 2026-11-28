@@ -1,0 +1,523 @@
+{
+  "app": {
+    "skip": "Saltar para o conteúdo",
+    "title": "Avatar Político",
+    "tabs": {
+      "start": "Início",
+      "results": "Resultados",
+      "positions": "Posições",
+      "bills": "Propostas de lei",
+      "how": "Como funciona",
+      "simulation": "Simulação"
+    },
+    "theme": "Tema: {{theme}}. Mudar para {{next}}",
+    "themes": {
+      "system": "sistema",
+      "light": "claro",
+      "dark": "escuro"
+    },
+    "language": "Idioma",
+    "error": "Algo correu mal: {{error}}. O servidor Python está a correr?",
+    "loading": "A carregar…",
+    "building": "A construir o teu avatar…",
+    "country": "País"
+  },
+  "start": {
+    "title": "Constrói o teu avatar político",
+    "intro": "O teu avatar aprende os teus valores e mostra onde te situas, que partidos em {{country}} estão mais próximos de ti e como votaria propostas de lei em teu nome. As tuas respostas ficam guardadas só no teu navegador; o servidor calcula os resultados e não guarda nada.",
+    "existing": "Já tens um avatar.",
+    "seeResults": "Ver os teus resultados",
+    "startOver": "Recomeçar",
+    "howToStart": "Como começar",
+    "quick": {
+      "title": "Questionário rápido",
+      "meta": "{{count}} afirmações · cerca de 5 minutos",
+      "text": "Indica o quanto concordas com cada afirmação."
+    },
+    "extended": {
+      "title": "Questionário alargado",
+      "meta": "{{count}} afirmações · para quando quiseres",
+      "text": "Afirmações das moderadas às extremas situam a tua posição com muito mais precisão."
+    },
+    "ideology": {
+      "title": "Começar por uma ideologia",
+      "meta": "{{count}} ideologias · ajusta depois",
+      "text": "Escolhe a família mais próxima de ti e depois uma ideologia."
+    },
+    "random": {
+      "title": "Pessoa aleatória",
+      "meta": "Para testes · {{count}} afirmações",
+      "text": "Uma pessoa simulada responde ao questionário alargado; vê quão perto fica a estimativa.",
+      "busy": "A gerar…",
+      "link": "Para testes: gerar uma pessoa aleatória"
+    },
+    "credit": {
+      "title": "Inspirado na Democracia Aumentada",
+      "text": "Este projeto parte da ideia de <b>Democracia Aumentada</b> de César Hidalgo: uma democracia em que as pessoas podem ser representadas diretamente por gémeos digitais personalizados, que aprendem as suas opiniões e as ajudam a participar em muito mais decisões do que alguém teria tempo para tomar. O objetivo não é entregar a política a algoritmos, mas alargar o quanto cada pessoa pode participar.",
+      "link": "Sabe mais em augmenteddemocracy.com ↗",
+      "short": "Inspirado na ideia de César Hidalgo de gémeos digitais que ajudam os cidadãos a participar em mais decisões."
+    },
+    "picker": {
+      "title": "Começar por uma ideologia",
+      "hint": "Escolhe uma família e depois uma ideologia.",
+      "families": "Famílias"
+    },
+    "adaptive": {
+      "title": "Questionário adaptativo",
+      "meta": "Cerca de {{count}} afirmações · recomendado",
+      "text": "Cada afirmação é escolhida a partir das tuas respostas anteriores: pergunta o que melhor afina onde te situas, eixo a eixo. Cerca de um terço do questionário alargado, com quase toda a sua precisão."
+    },
+    "introShort": "Responde a um questionário; o teu avatar mostra onde te situas, que partidos te correspondem e como votaria.",
+    "quiz": {
+      "title": "Fazer o questionário",
+      "text": "Avalia afirmações de concordo a discordo. Escolhe a duração:"
+    },
+    "modes": {
+      "core": {
+        "title": "Rápido",
+        "meta": "{{count}} afirmações · ~5 min"
+      },
+      "adaptive": {
+        "title": "Adaptativo",
+        "meta": "~{{count}} afirmações · escolhe a mais útil a seguir"
+      },
+      "extended": {
+        "title": "Extenso",
+        "meta": "{{count}} afirmações · o mais preciso"
+      }
+    },
+    "finishAnytime": "Podes terminar em qualquer pergunta.",
+    "morePrecise": "Responder a mais torna o resultado mais preciso."
+  },
+  "quiz": {
+    "backToStart": "Voltar ao início",
+    "progress": "Afirmação {{current}} de {{total}}",
+    "progressLabel": "Progresso do questionário",
+    "agreeGroup": "Quanto concordas?",
+    "previous": "Pergunta anterior",
+    "skip": "Saltar",
+    "finish": "Terminar agora ({{count}} respondidas)",
+    "scoring": "A calcular…",
+    "loading": "A carregar afirmações…",
+    "extendedNote": "O questionário alargado mistura afirmações moderadas e extremas: o ponto onde deixas de concordar diz ao avatar até onde vais em cada eixo. Termina quando quiseres; mais respostas tornam o resultado mais preciso.",
+    "exit": "Sair",
+    "finishAnytime": "Teclas: 1–5 responder · S saltar · B anterior · F terminar · Esc sair. Podes terminar a qualquer momento.",
+    "exitTitle": "Sair do questionário?",
+    "exitText_one": "A tua {{count}} resposta vai perder-se.",
+    "exitText_other": "As tuas {{count}} respostas vão perder-se.",
+    "keepGoing": "Continuar",
+    "finishInstead": "Ver resultados",
+    "exitConfirm": "Sair e descartar"
+  },
+  "results": {
+    "title": "O teu avatar político",
+    "startedFrom": "Começou por: {{ideology}}.",
+    "answered": "{{answered}} de {{total}} afirmações respondidas (questionário {{set}}).",
+    "sets": {
+      "core": "rápido",
+      "extended": "alargado",
+      "adaptive": "adaptativo"
+    },
+    "newRandom": "Nova pessoa aleatória",
+    "reviewPositions": "Rever posições",
+    "compass": "Bússola política",
+    "compassNote": "Horizontal: Económico. Vertical: Cívico (Liberdade vs Autoridade). Os outros eixos são comparados um a um abaixo. Os pontos são os partidos no parlamento, nas suas cores habituais; as linhas ligam-te às tuas três maiores afinidades (só as acima de 0). O ponto mais próximo nem sempre é a tua maior afinidade: a bússola reduz muitos eixos a dois, e a afinidade usa todos, mais as tuas posições. A nuvem à volta de cada partido mostra onde estão os seus membros, mais larga em partidos divididos e maiores, com uma ala moderada inclinada para o centro. Carrega no ponto de um partido, ou escolhe partidos abaixo, para os destacar na bússola e na escala de Desenvolvimento; carrega outra vez para desmarcar, ou num espaço vazio para limpar. As cores dos quadrantes seguem a Political Compass clássica.",
+    "ideologies": "Ideologias mais próximas",
+    "random": {
+      "title": "Pessoa aleatória: quão perto ficou a estimativa?",
+      "why": "Este avatar foi construído por uma pessoa simulada, não por ti. Como a sua posição verdadeira é conhecida, esta caixa mostra com que precisão o questionário a recuperou.",
+      "text": "Uma pessoa simulada baseada em <b>{{ideology}}</b>, com variação individual e uma tendência para concordar de {{bias}}, respondeu às {{count}} afirmações. Erro médio nos {{sliders}} subeixos: <b>{{error}}</b>.",
+      "axis": "real {{truth}} · estimado {{estimate}}"
+    },
+    "values": "Os teus valores",
+    "parties": "Quanto te identificas com cada partido",
+    "fewOpinions": "Deste poucas opiniões, por isso isto reflete sobretudo como diferes da média nacional ao ficares neutro.",
+    "partiesNote": "Em relação à média nacional (ponderada pelos votos): inclinas-te para o mesmo lado que cada partido? De −1 a +1: +1 = mesma direção e intensidade, 0 = sem relação, −1 = oposto.",
+    "notInParliament": "Fora do parlamento",
+    "noSeats": "sem deputados",
+    "estimate": "~ est.",
+    "estimateTitle": "Posição estimada à mão, não pelo inquérito a especialistas",
+    "match": "{{name}}: afinidade {{pct}}",
+    "valuesPositions": "Valores {{values}} · Posições {{positions}}",
+    "topParties": "Partidos mais próximos",
+    "redLines": "⛔ Pisa as tuas linhas vermelhas: {{topics}}",
+    "showComparison": "Mostrar comparação detalhada com os partidos",
+    "hideComparison": "Esconder comparação detalhada",
+    "showSliders": "Expandir detalhes (21 subeixos)",
+    "hideSliders": "Mostrar só os 5 eixos",
+    "showFewerParties": "Mostrar só os {{count}} primeiros",
+    "compassShort": "Económico (esquerda–direita) × Cívico (liberdade–autoridade). As linhas ligam-te às tuas maiores afinidades.",
+    "showAllSeated": "Os {{count}} partidos no parlamento",
+    "showUnseated": "Partidos fora do parlamento ({{count}})",
+    "hideUnseated": "Esconder partidos fora do parlamento",
+    "seats_one": "{{count}} deputado",
+    "seats_other": "{{count}} deputados",
+    "partiesShort": "Afinidade com os partidos",
+    "ideologiesNote": "Quão perto estão os teus subeixos da posição típica de cada ideologia, de −1 a +1: +1 = idêntica, 0 = a meio caminho, −1 = todos os subeixos no extremo oposto.",
+    "showAllIdeologies": "As {{count}} ideologias",
+    "showTopIdeologies": "Só as {{count}} primeiras",
+    "valuesNote": "Cada eixo geral é a média dos seus subeixos; a barra mostra quanto te inclinas para cada polo e a etiqueta dá nome à tua posição. Expande para ver os 21 subeixos. A etiqueta é Moderado entre 45% e 55%, e fica mais forte a cada 15% em direção a um polo (55–70%, 70–85%, 85–100%).",
+    "showExamples": "Ver exemplos",
+    "hideExamples": "Esconder exemplos",
+    "ratherThan": "em vez de {{option}}",
+    "noExamples": "Sem exemplo claro: aqui estás perto do centro.",
+    "openTopic": "Abrir este tema em Posições",
+    "statedTitle": "Definiste isto tu",
+    "partiesTab": "Partidos",
+    "ideologiesTab": "Ideologias"
+  },
+  "compass": {
+    "top": "Autoridade",
+    "bottom": "Liberdade",
+    "left": "Esquerda (igualdade)",
+    "right": "Direita (mercados)",
+    "you": "Tu",
+    "label": "Bússola política. Tu: económico {{x}}, social {{y}}.",
+    "party": "{{party}}: afinidade {{pct}}. Mostrar o leque de posições dentro do partido",
+    "development": "Atravessa a esquerda e a direita, por isso tem a sua própria escala em vez de estar na bússola. O ícone de pessoa és tu; só os maiores partidos e as tuas maiores afinidades têm nome (passa o rato pelos outros pontos).",
+    "developmentLabel": "{{axis}}: tu {{value}}, de {{negative}} (−1) a {{positive}} (+1)",
+    "selector": "Destacar partidos:",
+    "clear": "Limpar",
+    "more": "Mais partidos (fora do parlamento)",
+    "developmentShort": "— fora da bússola."
+  },
+  "positions": {
+    "title": "Posições",
+    "intro": "A posição do teu avatar em cada tema, inferida a partir dos teus valores. Avalia tu qualquer opção para a substituir, indica quanto te importa e escolhe quanto o teu avatar pode decidir sozinho.",
+    "categories": "Categorias de temas",
+    "topics": "Temas de {{category}}",
+    "avatar": "Avatar: {{option}}",
+    "reset": "Repor a estimativa do avatar",
+    "choice": "A escolha do teu avatar",
+    "sameAsCurrent": "Igual à lei atual em {{country}}.",
+    "currentIs": "Lei atual em {{country}}: {{option}}.",
+    "basedOnYou": " Baseada nas tuas próprias avaliações.",
+    "inferred": " Inferida a partir dos teus valores; avalia as opções abaixo para a mudar.",
+    "care": "Quanto te importa",
+    "careNote": "1 = pouco · 5 = prioridade máxima. Decide os compromissos em propostas que mexem em várias leis.",
+    "whoVotes": "Quem vota",
+    "chosen": "✓ Escolha do avatar",
+    "current": "Lei atual em {{country}}",
+    "explicitOnly": "só explícita",
+    "explicitOnlyTitle": "Nunca inferida a partir dos teus eixos; só se a avaliares",
+    "stanceGroup": "A tua posição sobre {{option}}",
+    "removeRating": "Carrega outra vez para retirar a tua avaliação",
+    "removeChoice": "Carrega outra vez para voltar ao valor por omissão",
+    "defaultNote": "Tracejado = valor por omissão até escolheres.",
+    "source": {
+      "you": "tu",
+      "learned": "aprendida com os teus votos",
+      "inferred": "inferida"
+    },
+    "confidence": {
+      "high": "Confiança alta",
+      "medium": "Confiança média",
+      "low": "Confiança baixa"
+    },
+    "confidenceHelp": "Quão seguro está o avatar aqui: mais se avaliaste opções ou aprovaste os votos dele neste tema; menos se depende de poucas respostas, se as melhores opções estão próximas ou se o contrariaste.",
+    "suggestion": "Sugerido para este tema: {{mode}}.",
+    "useSuggestion": "Usar",
+    "redLineOff": "Tornar isto uma linha vermelha",
+    "redLineOn": "⛔ Linha vermelha (carrega para retirar)",
+    "redLineHelp": "Inegociável: qualquer proposta que piore este tema para ti leva NÃO, seja o que for que contenha, e os partidos cuja escolha aqui desaprovas têm uma afinidade mais baixa.",
+    "overBudget": "Não tens pontos suficientes: baixa primeiro outro tema.",
+    "budget": "Pontos de importância usados: {{used}} de {{total}}. Cada tema custa a sua importância ao quadrado (1, 4, 9, 16, 25).",
+    "legendNote": "Tracejado = estimativa do teu avatar; botão preenchido = a tua avaliação. Moldura verde = lei atual.",
+    "avatarValue": "Avatar: {{value}}",
+    "avatarValueHelp": "A estimativa do próprio avatar a partir dos teus eixos, de −2 a +2, antes de arredondar.",
+    "introShort": "A escolha do teu avatar em cada tema. Avalia opções para a mudar.",
+    "resetShort": "Repor",
+    "points": "{{used}}/{{total}} pontos",
+    "useSuggestionShort": "Sugerido: {{mode}}",
+    "chosenShort": "✓ Avatar",
+    "currentShort": "Lei atual",
+    "showDescription": "Mostrar descrição",
+    "budgetFull": "Sem pontos: baixa outro tema para subir este.",
+    "progress": "No papel: de {{from}} para {{to}}",
+    "progressHelp": "A lei está a meio caminho entre estas duas opções.",
+    "enforcement": "Aplicada na prática (o resto aproxima-se de {{fallback}})",
+    "budgetTradeoff": "Para tornar um tema prioritário, tens de te importar menos com outros.",
+    "track": {
+      "you": "Os teus subeixos",
+      "chosen": "Escolha do teu avatar",
+      "law": "Lei em {{country}}",
+      "paper": "Lei no papel em {{country}}",
+      "slider": "Subeixo: {{slider}}",
+      "alsoSlider": "Também: {{slider}} (peso {{weight}}%)"
+    },
+    "differsTitle": "A escolha do teu avatar difere da lei atual em {{country}}",
+    "lawShort": "lei",
+    "fit": "{{slider}}: opção {{option}}, tu {{yours}}",
+    "showSliders": "Mostrar subeixos",
+    "hideSliders": "Esconder subeixos"
+  },
+  "delegation": {
+    "auto": {
+      "label": "O avatar vota",
+      "text": "O teu avatar vota sozinho as propostas nesta área, sem perguntar. Ideal para temas que pouco te importam e em que as escolhas dele coincidem com as tuas."
+    },
+    "copilot": {
+      "label": "O avatar propõe",
+      "text": "O teu avatar prepara um voto e explica porquê, mas nada é votado até o aprovares ou alterares. A opção segura por omissão."
+    },
+    "manual": {
+      "label": "Só eu",
+      "text": "O teu avatar nunca vota aqui; apenas mostra o que sugeriria. Usa isto para as tuas linhas vermelhas e os temas que queres decidir tu."
+    }
+  },
+  "bills": {
+    "title": "Caixa de Propostas de Lei",
+    "intro": "Como o teu avatar votaria propostas de exemplo, em comparação com a lei atual em {{country}}. Vota SIM quando uma proposta muda a lei para algo de que gostas mais do que hoje, mesmo que não seja o teu ideal.",
+    "choices": {
+      "YES": "SIM",
+      "NO": "NÃO",
+      "ABSTAIN": "ABSTENÇÃO"
+    },
+    "modes": {
+      "auto": "Votado automaticamente",
+      "copilot": "Rascunho — a aguardar a tua aprovação",
+      "manual": "Não votado — decides tu"
+    },
+    "wayThere": "{{pct}}% do caminho",
+    "improvement": "Melhoria face ao statu quo {{score}}",
+    "suggest": "(o avatar sugeriria {{choice}})",
+    "learnIntro": "Vota tu em qualquer proposta. Se concordares com o teu avatar, ele ganha confiança; se discordares, ajusta as suas estimativas para votar como tu e, depois de discordâncias repetidas no mesmo sentido, também ajusta ligeiramente os teus eixos. As tuas próprias avaliações nunca são alteradas. Carrega outra vez no teu voto para o retirar e desfazer o que ele aprendeu.",
+    "avatarVote": "O voto do teu avatar",
+    "yourVote": "O teu voto:",
+    "withdraw": "Carrega outra vez para retirar o teu voto e desfazer o que o avatar aprendeu",
+    "approved": "Concordaste com o teu avatar.",
+    "overrode": "Contrariaste o teu avatar (ele votava {{avatar}}).",
+    "learned": "Ajustou as suas estimativas em: {{topics}}.",
+    "notLearned": "São as tuas próprias avaliações que decidem estes temas, por isso apenas registou o teu voto; muda-as em Posições se mudaste de opinião.",
+    "drifted": "Já tinhas discordado no mesmo sentido, por isso também ajustou os teus eixos: {{sliders}}.",
+    "redLine": "⛔ Pisa a tua linha vermelha em: {{topics}}, por isso o teu avatar vota NÃO.",
+    "introShort": "Os votos do teu avatar em propostas de exemplo. Vota tu para o ensinar.",
+    "realBill": "Proposta real",
+    "redLineShort": "⛔ Pisa uma linha vermelha",
+    "details": "Detalhes",
+    "openDetails": "{{bill}}: detalhes",
+    "whatChanges": "Para onde empurra a lei",
+    "howModelled": "Como é representada",
+    "budget": "Impacto orçamental",
+    "costValue": "{{value}}% do PIB por ano",
+    "costEffect": "{{value}} na pontuação do teu avatar",
+    "costHelp": "Um custo líquido anual aproximado para o Estado (despesa menos receita), a partir de valores típicos (p. ex. pensões públicas cerca de 12% do PIB, saúde cerca de 7%, defesa 1–5%). Conta contra as propostas caras, e a favor das que poupam, em proporção ao teu eixo de Política orçamental: totalmente para quem prefere o orçamento equilibrado, metade ao centro, nada para quem prefere a despesa pública. Uma estimativa para comparar propostas, não uma previsão.",
+    "pros": "A favor",
+    "cons": "Contra",
+    "examples": "Propostas de exemplo",
+    "parliament": "Parlamento",
+    "predicted": "Se cada partido votasse com o seu avatar:",
+    "realVote": "Votação real ({{result}}, {{date}}):",
+    "results": {
+      "approved": "aprovada",
+      "rejected": "rejeitada"
+    },
+    "sources": "Fontes",
+    "costLevels": {
+      "negligible": "Orçamento: irrelevante",
+      "low": "Custa pouco",
+      "medium": "Custa muito",
+      "high": "Muito caro",
+      "saves_low": "Poupa pouco",
+      "saves_medium": "Poupa muito",
+      "saves_high": "Poupa imenso"
+    },
+    "pushes": "avança {{pct}}% do caminho de {{from}} para {{to}}; a lei continua {{from}}",
+    "switches": "muda a lei de {{from}} para {{to}}",
+    "directionHelpLabel": "O que significa isto?",
+    "directionHelp": "A app descreve a lei com algumas opções por tema (p. ex. Segurança Social, Estado Social Alargado). A maioria das propostas reais é muito menor do que uma mudança entre duas opções, por isso uma proposta é representada como um empurrão numa direção: \"10% do caminho para Estado Social Alargado\" significa um pequeno passo nessa direção, não que a lei passe a ser um Estado social alargado. O teu avatar avalia a proposta pelo quanto gosta dessa direção, à escala do tamanho do passo.",
+    "months": "Meses",
+    "count_one": "{{count}} proposta",
+    "count_other": "{{count}} propostas",
+    "noneThisMonth": "Ainda não há propostas reais votadas este mês",
+    "examplesNote": "Propostas hipotéticas para testar o teu avatar; não são votações reais."
+  },
+  "how": {
+    "title": "Como funciona",
+    "intro": "Inspirado na ideia de <a>Democracia Aumentada</a> de César Hidalgo: cada pessoa treina um gémeo digital que pode opinar ou votar em seu nome. Esta página descreve cada passo, das tuas respostas aos votos do teu avatar, e todos os dados por trás, para que os possas verificar e contestar.",
+    "values": {
+      "title": "1. Os teus valores: {{axes}} eixos, {{sliders}} subeixos",
+      "text": "Cada eixo geral é a média de alguns subeixos detalhados. Cada subeixo vai de −1 a +1 entre dois polos; o polo esquerdo é sempre o lado Igualdade / Liberdade / Progresso / Mundo / Sustentabilidade.",
+      "axis": "Eixo",
+      "slider": "Subeixo",
+      "left": "Polo esquerdo (−1)",
+      "right": "Polo direito (+1)",
+      "labelsTitle": "Etiquetas de cada posição",
+      "labelsText": "A etiqueta de cada eixo depende de quanto te inclinas para o polo mais forte: Moderado entre 45% e 55%, depois uma etiqueta mais forte a cada 15%. As colunas da esquerda inclinam-se para o primeiro polo, as da direita para o segundo."
+    },
+    "scoring": {
+      "title": "2. Como as respostas são pontuadas",
+      "quick": "<b>Questionário rápido ({{count}} afirmações):</b> em cada subeixo, a tua concordância com as afirmações que puxam para cada lado é calculada em separado e depois combinada. Concordar com tudo anula-se, em vez de te empurrar para o lado que tem mais afirmações.",
+      "extended": "<b>Questionário alargado ({{count}} afirmações):</b> cada subeixo tem afirmações desde moderadas (a maioria concorda) a extremas (só os convictos concordam). A pontuação é a posição que melhor explica onde deixas de concordar, assumindo que a concordância segue tanh({{slope}} × (posição − extremismo)). Um subeixo usa este modelo quando as tuas respostas cobrem pelo menos {{levels}} níveis de extremismo. Em simulações com posições conhecidas, isto reduz para cerca de metade o erro do questionário rápido e evita empurrar opiniões fortes para o centro."
+    },
+    "positions": {
+      "title": "3. Posições e votos",
+      "text": "Cada tema (p. ex. Direitos das mulheres, Política externa) tem opções situadas nos subeixos de que depende. O teu avatar avalia cada opção de −2 a +2 conforme a proximidade a ti e prefere a melhor. Opções que retiram direitos básicos (p. ex. polícia política, partido único) só são inferidas se o teu eixo Cívico for claramente autoritário; as históricas, como a escravatura, nunca o são. Tudo o que avalias tu substitui a estimativa.",
+      "votes": "Numa proposta, o avatar compara o resultado com a lei atual em {{country}}: vota SIM quando a mudança vai em direção a opções de que gostas mais, ponderando quanto te importa cada tema, e abstém-se quando a melhoria é inferior a ±{{threshold}} vezes o tamanho da proposta (uma proposta que move a lei 20% do caminho só precisa de ±{{threshold}} × 0,2). A lei atual conta como realmente está: a meio caminho de outra opção, ou só em parte aplicada na prática (ver a página Posições)."
+    },
+    "matching": {
+      "title": "4. Afinidade com os partidos",
+      "text": "Tanto tu como cada partido são medidos como desvio da média nacional (ponderada pelos votos nas últimas eleições). A afinidade depende sobretudo de te inclinares para o mesmo lado, com {{strength}} para uma inclinação de intensidade semelhante. Os subeixos contam mais quanto mais convicto estiveres (peso mínimo {{floor}}) e cada eixo geral conta por igual. O mesmo se faz para as posições; os temas em que todos os partidos concordam são ignorados."
+    },
+    "parties": {
+      "title": "Partidos em {{country}} ({{count}})",
+      "note": "As posições vêm do Chapel Hill Expert Survey de 2024 quando disponível (convertidas para os nossos subeixos); as restantes são estimativas manuais a partir de programas e da Wikipédia, marcadas como \"estimativa\". Coesão = 1 − divergência interna média (CHES) ÷ 10.",
+      "party": "Partido",
+      "seatsVotes": "Deputados / votos",
+      "positions": "Posições",
+      "cohesion": "Coesão",
+      "source": "Fonte",
+      "estimate": "estimativa",
+      "ches": "CHES 2024",
+      "unknown": "Desconhecido: {{list}}"
+    },
+    "ideologies": {
+      "title": "Ideologias ({{count}})",
+      "note": "Situadas à mão a partir da definição habitual de cada ideologia, não medidas. Ideologias de causa única ficam no centro nos eixos sobre os quais não se pronunciam.",
+      "ideology": "Ideologia",
+      "family": "Família",
+      "positions": "Posições",
+      "defining": "Posições definidoras",
+      "also": "também: {{list}}"
+    },
+    "currentLaw": {
+      "title": "Lei atual em {{country}} ({{count}} temas)",
+      "note": "Correspondência aproximada entre a lei atual e os nossos temas; algumas são incertas."
+    },
+    "legend": "Minibarras, da esquerda para a direita: {{list}}.",
+    "limitations": {
+      "title": "Limitações conhecidas",
+      "items": [
+        "As posições das ideologias e das opções são definidas à mão, e a curva de resposta do questionário alargado é assumida, não ajustada a respostas reais.",
+        "O inquérito a especialistas não tem perguntas sobre tecnologia nem liberdade de expressão; esses valores dos partidos são estimados a partir dos programas ou aproximados.",
+        "As posições dos partidos em temas concretos são sobretudo inferidas dos seus eixos, não do registo de votações.",
+        "As posições dos partidos pequenos são estimativas manuais e menos fiáveis."
+      ]
+    },
+    "learning": {
+      "title": "5. Aprender com os teus votos",
+      "text": "Quando votas tu numa proposta, concordar com o teu avatar aumenta a confiança dele nesses temas. Discordar altera as avaliações inferidas das opções entre as quais a proposta se move, na menor quantidade igual que o faça votar como tu (nunca as tuas próprias avaliações). Se voltares a discordar no mesmo sentido num eixo, esse eixo move-se {{step}}. Cada voto fica registado com exatamente o que mudou, por isso retirá-lo desfaz tudo. Cada tema mostra um nível de confiança (a partir das tuas avaliações, de quantas respostas do questionário lhe tocam, de quão clara é a melhor opção e do teu histórico de votos) e um modo de voto sugerido: só tu nos temas prioritários, o avatar sozinho quando está confiante e pouco te importa, rascunhos nos restantes."
+    }
+  },
+  "simulation": {
+    "title": "Simulação",
+    "intro": "Centenas de cidadãos simulados, tirados de blocos de opinião construídos a partir dos partidos de {{country}} e torcidos para os atravessar, votam as propostas de exemplo; o parlamento também vota, cada partido com o seu avatar. Os cidadãos simulados não são pessoas reais: isto mostra como os avatares e a lei atual interagem, não a opinião pública.",
+    "settings": "Definições da simulação",
+    "size": "Cidadãos",
+    "reshuffle": "Nova amostra aleatória",
+    "running": "A simular…",
+    "map": "Cidadãos simulados",
+    "mapLabel": "{{n}} avatares simulados na bússola política, em {{groups}} grupos.",
+    "mapNote": "Os pontos pequenos são cidadãos, coloridos pelo grupo de opinião; as letras marcam o centro de cada grupo; os pontos com nome são os partidos no parlamento (carrega para destacar). O ícone de pessoa és tu.",
+    "groups": "Grupos de opinião",
+    "groupsNote": "Os grupos são encontrados automaticamente: avatares que querem as mesmas leis na maioria dos temas ficam juntos. São definidos pelas leis preferidas, não pela posição na bússola, por isso podem sobrepor-se na bússola. Servem para identificar blocos e encontrar propostas com que todos os blocos concordam (um consenso), em vez das que um bloco grande impõe.",
+    "group": "Grupo {{group}}",
+    "groupParties": "Grupo {{group}} (sobretudo {{parties}})",
+    "avatars_one": "{{count}} avatar",
+    "avatars_other": "{{count}} avatares",
+    "yourGroup": "o teu grupo",
+    "bills": "Cidadãos vs. parlamento",
+    "billsNote": "Uma proposta passa com mais SIM do que NÃO (as abstenções não contam). No parlamento, cada partido vota com o seu avatar e leva todos os seus deputados. Barras: verde = SIM, vermelho = NÃO, cinzento = ABSTENÇÃO.",
+    "citizens": "Cidadãos simulados",
+    "parliament": "Parlamento",
+    "passes": "aprovada",
+    "fails": "chumbada",
+    "agree": "Cidadãos e parlamento concordam",
+    "disagree": "Cidadãos e parlamento discordam",
+    "bridgingFor": "Consenso: todos os grupos a favor",
+    "bridgingAgainst": "Consenso: todos os grupos contra",
+    "bridgingHelp": "Todos os grupos de opinião votam no mesmo sentido nesta proposta.",
+    "separation": "{{count}} grupos distintos (separação {{value}}; 0 = nenhuma, 1 = totalmente distintos).",
+    "noGroups": "Sem grupos distintos: estes avatares não formam blocos (separação {{value}}, abaixo de 0,10). É o esperado com pessoas aleatórias uniformes, cujas opiniões estão espalhadas por igual.",
+    "groupsPie": "Grupos de opinião",
+    "partiesPie": "Cidadãos pelo partido mais próximo",
+    "otherParties": "Outros",
+    "archetypes": "Blocos de opinião",
+    "archetypesHelp": "De quantos blocos a população é tirada.",
+    "cohesion": "Coesão dos blocos",
+    "cohesionHelp": "Baixa: os blocos confundem-se. Alta: blocos compactos e distintos.",
+    "polarisation": "Polarização",
+    "polarisationHelp": "Afasta os blocos da média nacional.",
+    "bias": "Inclinação da sociedade",
+    "biasHelp": "Desloca toda a gente ao longo de um eixo.",
+    "reset": "Repor definições",
+    "hemicycleTally": "SIM – NÃO · {{abstain}} abstenções",
+    "clickForParliament": "Carrega para ver a votação no parlamento.",
+    "openBill": "{{bill}}: mostrar a votação no parlamento",
+    "close": "Fechar",
+    "citizensByGroup": "Cidadãos simulados",
+    "introShort": "Cidadãos simulados e o parlamento votam as propostas de exemplo."
+  },
+  "compare": {
+    "title": "Comparar com os partidos",
+    "views": {
+      "strips": "Escalas por eixo",
+      "spider": "Gráfico de aranha",
+      "axes": "Dois eixos",
+      "heatmap": "Tabela de diferenças"
+    },
+    "levels": {
+      "broad": "5 eixos",
+      "sliders": "21 subeixos"
+    },
+    "level": "Detalhe",
+    "xAxis": "Horizontal:",
+    "yAxis": "Vertical:",
+    "help": {
+      "strips": "Uma escala por eixo, contigo (ícone de pessoa) e todos os partidos no parlamento. Nada é feito em média. Destaca partidos com o seletor abaixo.",
+      "spider": "Um raio por eixo, virado para o polo para onde te inclinas: a extremidade é totalmente o teu polo (a cores), o centro totalmente o oposto (a cinzento), o anel contínuo é neutro. Os partidos usam a mesma orientação, por isso podes comparar as formas.",
+      "axes": "Escolhe quaisquer dois eixos ou subeixos. As cores dos quadrantes seguem a Political Compass clássica; a nuvem à volta de cada partido mostra onde estão os seus membros (um núcleo, uma ala moderada inclinada para o centro do país e uma ala radical mais pequena afastada dele; mais larga em partidos divididos e maiores). As nuvens aparecem nos partidos destacados, ou em todos se nenhum estiver, e ao apontar para um partido; as linhas ligam-te às tuas maiores afinidades. Carrega num partido para o destacar.",
+      "heatmap": "Todos os partidos no parlamento (ou os que destacares) em todos os eixos: células verdes estão perto de ti, vermelhas longe."
+    },
+    "heatmapLegend": "Verde = perto de ti, amarelo = alguma distância, vermelho = longe (1,2 ou mais de diferença na escala de −1 a +1).",
+    "mainAxes": "Eixos principais",
+    "yourPosition": "A tua posição",
+    "expand": "⤢ Expandir",
+    "collapse": "Fechar",
+    "clickToExpand": "Clica para expandir",
+    "clouds": {
+      "title": "Nuvens dos partidos",
+      "off": "Nenhuma",
+      "solid": "Sólida",
+      "soft": "Suave"
+    }
+  },
+  "common": {
+    "more": "Mais"
+  },
+  "ui": {
+    "title": "Aparência",
+    "size": "Tamanho do texto e da interface",
+    "accent": "Cor de destaque",
+    "intensity": "Intensidade das cores",
+    "contrast": "Contraste",
+    "density": "Espaçamento",
+    "reset": "Repor aparência",
+    "hues": {
+      "sky": "Céu",
+      "teal": "Azul-petróleo",
+      "violet": "Violeta",
+      "rose": "Rosa",
+      "amber": "Âmbar",
+      "green": "Verde",
+      "brown": "Castanho",
+      "indigo": "Índigo"
+    },
+    "contrasts": {
+      "normal": "Normal",
+      "high": "Alto"
+    },
+    "densities": {
+      "comfortable": "Confortável",
+      "compact": "Compacto"
+    },
+    "background": "Cor de fundo",
+    "tint": "Intensidade do fundo",
+    "customColour": "Escolher qualquer cor",
+    "font": "Tipo de letra"
+  },
+  "carousel": {
+    "previous": "Anterior",
+    "next": "Seguinte"
+  }
+}

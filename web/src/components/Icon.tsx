@@ -8,6 +8,11 @@ const paths: Record<string, string> = {
   back: "M15 18l-6-6 6-6",
   reset: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
   settings: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",
+  home: "M3 11l9-8 9 8M5 10v10h14V10",
+  chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v7H2v-7Z",
+  help: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01",
 };
 
 export function Icon({ name, size = 20 }: { name: keyof typeof paths | string; size?: number }) {

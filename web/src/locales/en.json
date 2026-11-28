@@ -118,8 +118,6 @@
       "extended": "extended",
       "adaptive": "adaptive"
     },
-    "newRandom": "New random person",
-    "reviewPositions": "Review positions",
     "compass": "Political compass",
     "compassNote": "Horizontal: Economic. Vertical: Civil (Liberty vs Authority). The other axes are compared one by one below. Dots are the parties in parliament, in their usual colours; lines join you to your three best matches (only those above 0). The nearest dot isn't always your best match: the compass flattens many sliders into two, and the match uses all of them plus your positions. The cloud around each party shows where its members sit, wider for divided and bigger parties, with a moderate wing leaning towards the centre. Click a party's dot, or pick parties below, to highlight them on the compass and the Development scale; click again to deselect, or click an empty spot to clear. Quadrant colours follow the classic Political Compass.",
     "ideologies": "Closest ideologies",
@@ -164,7 +162,8 @@
     "openTopic": "Open this topic in Positions",
     "statedTitle": "You set this yourself",
     "partiesTab": "Parties",
-    "ideologiesTab": "Ideologies"
+    "ideologiesTab": "Ideologies",
+    "canChange": "You can change your avatar's choices in"
   },
   "compass": {
     "top": "Authority",
@@ -330,7 +329,9 @@
     "count_one": "{{count}} bill",
     "count_other": "{{count}} bills",
     "noneThisMonth": "No real bills voted this month yet",
-    "examplesNote": "Hypothetical bills to test your avatar; not real votes."
+    "examplesNote": "Hypothetical bills to test your avatar; not real votes.",
+    "years": "Years",
+    "backToYears": "Back to the years"
   },
   "how": {
     "title": "How it works",

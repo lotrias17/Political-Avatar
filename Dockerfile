@@ -2,7 +2,7 @@
 # Build and run with deploy/compose.yaml (see deploy/README.md).
 
 # 1. Build the React app.
-FROM node:20-alpine AS web
+FROM node:26-alpine AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
@@ -22,4 +22,5 @@ USER avatar
 EXPOSE 8765
 # 0.0.0.0 inside the container only; compose.yaml publishes it on the
 # desktop's 127.0.0.1, so only Tailscale (or the desktop itself) can reach it.
-CMD ["python", "server.py", "--port", "8765", "--host", "0.0.0.0", "--no-browser"]
+# Hosts such as Render pass the port to listen on in $PORT (8765 otherwise).
+CMD ["sh", "-c", "exec python server.py --port ${PORT:-8765} --host 0.0.0.0 --no-browser"]

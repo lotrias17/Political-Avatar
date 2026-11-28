@@ -23,6 +23,15 @@ export default function Bills({ meta, profile, results, onChange }: Props) {
   const [month, setMonth] = useState(() => months.includes(thisMonth) ? thisMonth : months[0] ?? EXAMPLES);
   const monthName = (m: string) => m === EXAMPLES ? t("bills.examples")
     : new Intl.DateTimeFormat(i18n.language, { month: "long", year: "numeric" }).format(new Date(`${m}-15`));
+  const monthOnly = (m: string) => new Intl.DateTimeFormat(i18n.language, { month: "long" }).format(new Date(`${m}-15`));
+  // Years down the far left (plus the example bills); the chosen year's months next to them.
+  const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+  const year = month === EXAMPLES ? EXAMPLES : month.slice(0, 4);
+  // The year whose months the side panel is showing (null: the list of years).
+  const [browsing, setBrowsing] = useState<string | null>(() => year === EXAMPLES ? null : year);
+  const [shownYear, setShownYear] = useState(year === EXAMPLES ? years[0] ?? "" : year);
+  useEffect(() => { if (browsing) setShownYear(browsing); }, [browsing]);
+  const countIn = (prefix: string) => results.votes.filter((b) => monthOf(b).startsWith(prefix)).length;
   const shown = results.votes.filter((b) => monthOf(b) === month);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -77,22 +86,50 @@ export default function Bills({ meta, profile, results, onChange }: Props) {
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="bills-layout">
-      <nav className="card bill-months" aria-label={t("bills.months")}>
-        <span className="small muted bill-months-title">{t("bills.months")}</span>
-        {!months.includes(thisMonth) && (
-          <span className="small muted bill-month-empty" title={t("bills.noneThisMonth")}>{monthName(thisMonth)} · 0</span>
-        )}
-        {[...months, ...(hasExamples ? [EXAMPLES] : [])].map((m) => (
-          <button key={m} className="law-item" aria-current={m === month ? "true" : undefined} onClick={() => setMonth(m)}>
-            <span className="law-item-name">{monthName(m)}</span>
-            <small>{t("bills.count", { count: results.votes.filter((b) => monthOf(b) === m).length })}</small>
-          </button>
-        ))}
+      {/* One side panel: the years, sliding over to a year's months (back arrow returns).
+          Only choosing a month (or the example bills) changes the bills shown. */}
+      <nav className="card bill-nav" aria-label={t("bills.months")}>
+        <div className={`bill-nav-track${browsing ? " months" : ""}`}>
+          <div className="bill-nav-pane" aria-hidden={browsing ? true : undefined}>
+            <span className="small muted bill-months-title">{t("bills.years")}</span>
+            {years.map((y) => (
+              <button key={y} className="law-item bill-year" aria-current={y === year ? "true" : undefined}
+                tabIndex={browsing ? -1 : undefined} onClick={() => setBrowsing(y)}>
+                <span className="law-item-name">{y}</span>
+                <small>{t("bills.count", { count: countIn(y) })}</small>
+                <span className="bill-nav-arrow" aria-hidden="true">›</span>
+              </button>
+            ))}
+            {hasExamples && (
+              <button className="law-item" aria-current={month === EXAMPLES ? "true" : undefined}
+                tabIndex={browsing ? -1 : undefined} onClick={() => setMonth(EXAMPLES)}>
+                <span className="law-item-name">{t("bills.examples")}</span>
+                <small>{t("bills.count", { count: countIn(EXAMPLES) })}</small>
+              </button>
+            )}
+          </div>
+          <div className="bill-nav-pane" aria-hidden={!browsing || undefined}>
+            <button className="bill-nav-back" tabIndex={browsing ? undefined : -1} onClick={() => setBrowsing(null)}
+              aria-label={t("bills.backToYears")}>‹ {shownYear}</button>
+            {shownYear === thisMonth.slice(0, 4) && !months.includes(thisMonth) && (
+              <span className="small muted bill-month-empty" title={t("bills.noneThisMonth")}>{monthOnly(thisMonth)} · 0</span>
+            )}
+            {months.filter((m) => m.startsWith(shownYear)).map((m) => (
+              <button key={m} className="law-item" aria-current={m === month ? "true" : undefined}
+                tabIndex={browsing ? undefined : -1} onClick={() => setMonth(m)}>
+                <span className="law-item-name">{monthOnly(m)}</span>
+                <small>{t("bills.count", { count: countIn(m) })}</small>
+              </button>
+            ))}
+          </div>
+        </div>
       </nav>
       <div className="stack bill-month">
-      <h2 className="bill-month-heading">{monthName(month)}</h2>
-      {month === EXAMPLES && <p className="muted small" style={{ margin: 0 }}>{t("bills.examplesNote")}</p>}
-      <div className="grid grid-2">
+      <div className="bill-month-head">
+        <h2 className="bill-month-heading">{monthName(month)}</h2>
+        {month === EXAMPLES && <p className="muted small" style={{ margin: 0 }}>{t("bills.examplesNote")}</p>}
+      </div>
+      <div className="bill-list">
         {shown.map((b) => (
           <article key={b.key} className="card bill-card" role="button" tabIndex={0} onClick={() => setOpen(b.key)}
             onKeyDown={(e) => { if (e.key === "Enter") setOpen(b.key); }} aria-label={t("bills.openDetails", { bill: b.title })}>

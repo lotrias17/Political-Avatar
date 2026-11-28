@@ -118,8 +118,6 @@
       "extended": "alargado",
       "adaptive": "adaptativo"
     },
-    "newRandom": "Nova pessoa aleatória",
-    "reviewPositions": "Rever posições",
     "compass": "Bússola política",
     "compassNote": "Horizontal: Económico. Vertical: Cívico (Liberdade vs Autoridade). Os outros eixos são comparados um a um abaixo. Os pontos são os partidos no parlamento, nas suas cores habituais; as linhas ligam-te às tuas três maiores afinidades (só as acima de 0). O ponto mais próximo nem sempre é a tua maior afinidade: a bússola reduz muitos eixos a dois, e a afinidade usa todos, mais as tuas posições. A nuvem à volta de cada partido mostra onde estão os seus membros, mais larga em partidos divididos e maiores, com uma ala moderada inclinada para o centro. Carrega no ponto de um partido, ou escolhe partidos abaixo, para os destacar na bússola e na escala de Desenvolvimento; carrega outra vez para desmarcar, ou num espaço vazio para limpar. As cores dos quadrantes seguem a Political Compass clássica.",
     "ideologies": "Ideologias mais próximas",
@@ -164,7 +162,8 @@
     "openTopic": "Abrir este tema em Posições",
     "statedTitle": "Definiste isto tu",
     "partiesTab": "Partidos",
-    "ideologiesTab": "Ideologias"
+    "ideologiesTab": "Ideologias",
+    "canChange": "Podes mudar as escolhas do teu avatar em"
   },
   "compass": {
     "top": "Autoridade",
@@ -330,7 +329,9 @@
     "count_one": "{{count}} proposta",
     "count_other": "{{count}} propostas",
     "noneThisMonth": "Ainda não há propostas reais votadas este mês",
-    "examplesNote": "Propostas hipotéticas para testar o teu avatar; não são votações reais."
+    "examplesNote": "Propostas hipotéticas para testar o teu avatar; não são votações reais.",
+    "years": "Anos",
+    "backToYears": "Voltar aos anos"
   },
   "how": {
     "title": "Como funciona",

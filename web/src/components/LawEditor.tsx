@@ -64,6 +64,7 @@ export default function LawEditor({ meta, profile, results, onChange, initialGro
   });
 
   const [openOption, setOpenOption] = useState<string | null>(null);
+  const [navOpen, setNavOpen] = useState(false);
   // The slider tracks above each topic: hidden by default, remembered per browser.
   const [showTracks, setShowTracks] = useState(() => {
     try { return localStorage.getItem("political-avatar.tracks") === "on"; } catch { return false; }
@@ -85,24 +86,34 @@ export default function LawEditor({ meta, profile, results, onChange, initialGro
         <span className="muted">{t("positions.introShort")}</span>
         <More inline>{t("positions.intro")} {t("positions.legendNote")}</More>
       </div>
-      <nav className="category-tabs" aria-label={t("positions.categories")}>
-        {meta.categories.map((c) => (
-          <button key={c} className="chip" aria-pressed={c === category} onClick={() => chooseCategory(c)}>{c}</button>
-        ))}
-      </nav>
       <div className="laws-layout">
-        <nav className="card law-nav law-list" aria-label={t("positions.topics", { category })}>
-          {meta.lawGroups.filter((g) => g.category === category).map((g) => {
+        {/* Phones: the list folds away behind this button showing the current topic. */}
+        <button className="law-nav-toggle card" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>
+          <span className="small muted">{category}</span>
+          <strong>{group.name}</strong>
+          <span aria-hidden="true">{navOpen ? "▴" : "▾"}</span>
+        </button>
+        {/* Categories down the side; the chosen one opens to list its topics. */}
+        <nav className={`card law-nav law-list${navOpen ? " open" : ""}`} aria-label={t("positions.categories")}>
+          {meta.categories.map((c) => (
+            <div key={c} className={`law-category${c === category ? " open" : ""}`}>
+              <button className="law-category-name" aria-expanded={c === category} onClick={() => chooseCategory(c)}>
+                <span>{c}</span>
+                <span className="muted small">{meta.lawGroups.filter((g) => g.category === c).length}</span>
+              </button>
+              {c === category && meta.lawGroups.filter((g) => g.category === c).map((g) => {
             const pos = results.laws.find((l) => l.group === g.key)!;
             return (
               <button key={g.key} className="law-item" aria-current={g.key === selected ? "true" : undefined}
-                onClick={() => setSelected(g.key)}>
+                onClick={() => { setSelected(g.key); setNavOpen(false); }}>
                 <span className="law-item-name">{g.name}{pos.stated && " ✎"}{pos.dealbreaker && " ⛔"}</span>
                 <small>{optionName(g.key, pos.preferred)}
                   {pos.preferred !== pos.current && <span className="differs" title={t("positions.differsTitle", { country: meta.country })}> ≠ {t("positions.lawShort")}</span>}</small>
               </button>
             );
           })}
+            </div>
+          ))}
         </nav>
 
         <section className="card topic-card" aria-labelledby="group-heading">

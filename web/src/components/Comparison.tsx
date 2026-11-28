@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { clickExpands } from "./Expandable";
 import { useTranslation } from "react-i18next";
 import type { Meta, Results } from "../api";
@@ -83,7 +84,7 @@ export default function Comparison({ meta, results, selected, onToggle, children
       onClick={(e) => { e.stopPropagation(); if (!expanded && clickExpands(e)) setExpanded(true); }}>
       <div className="card-header">
         <h2 id="compare-heading">{t("compare.yourPosition")}</h2>
-        <button className="btn btn-small" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
+        <button className="btn btn-small expand-btn" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
           {expanded ? t("compare.collapse") : t("compare.expand")}
         </button>
       </div>
@@ -130,7 +131,7 @@ export default function Comparison({ meta, results, selected, onToggle, children
       </div>
     </section>
   );
-  return expanded ? <div className="modal-backdrop" onClick={() => setExpanded(false)}>{card}</div> : card;
+  return expanded ? createPortal(<div className="modal-backdrop" onClick={() => setExpanded(false)}>{card}</div>, document.body) : card;
 }
 
 // One scale per axis or slider, with you and the parties on it; in the slider

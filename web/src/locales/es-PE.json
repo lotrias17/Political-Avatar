@@ -118,8 +118,6 @@
       "extended": "extendido",
       "adaptive": "adaptativo"
     },
-    "newRandom": "Nueva persona aleatoria",
-    "reviewPositions": "Revisar posiciones",
     "compass": "Brújula política",
     "compassNote": "Horizontal: Económico. Vertical: Cívico (Libertad vs Autoridad). Los demás ejes se comparan uno por uno abajo. Los puntos son los partidos en el parlamento, en sus colores habituales; las líneas te unen a tus tres mayores afinidades (solo las mayores que 0). El punto más cercano no siempre es tu mayor afinidad: la brújula reduce muchos ejes a dos, y la afinidad usa todos, además de tus posiciones. La nube alrededor de cada partido muestra dónde están sus miembros, más ancha en partidos divididos y grandes, con un ala moderada inclinada hacia el centro. Haz clic en el punto de un partido, o elige partidos abajo, para resaltarlos en la brújula y en la escala de Desarrollo; vuelve a hacer clic para desmarcar, o en un espacio vacío para limpiar. Los colores de los cuadrantes siguen la Political Compass clásica.",
     "ideologies": "Ideologías más cercanas",
@@ -164,7 +162,8 @@
     "openTopic": "Abrir este tema en Posiciones",
     "statedTitle": "Lo definiste tú",
     "partiesTab": "Partidos",
-    "ideologiesTab": "Ideologías"
+    "ideologiesTab": "Ideologías",
+    "canChange": "Puedes cambiar las elecciones de tu avatar en"
   },
   "compass": {
     "top": "Autoridad",
@@ -330,7 +329,9 @@
     "count_one": "{{count}} proyecto",
     "count_other": "{{count}} proyectos",
     "noneThisMonth": "Aún no hay proyectos reales votados este mes",
-    "examplesNote": "Proyectos hipotéticos para probar tu avatar; no son votaciones reales."
+    "examplesNote": "Proyectos hipotéticos para probar tu avatar; no son votaciones reales.",
+    "years": "Años",
+    "backToYears": "Volver a los años"
   },
   "how": {
     "title": "Cómo funciona",

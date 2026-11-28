@@ -1,8 +1,5 @@
 # TODO
 
-- [x] Make the results page have a kind of "scrollable" from side to side to check the 3 parts, like a character selection screen, where you can see the other options lightly
-    - A redesign of everything could be a later addition
-- [x] Bill Inbox per month: current month by default, other months (and example bills) in a side menu
 - Conectar com propostas reais dos países para testar e melhorar
 - Passar a website para poder partilhar um link
 - Make an actual Avatar, a little customizable character that is dynamic, could be an animal, a little monster.

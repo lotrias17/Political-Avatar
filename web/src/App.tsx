@@ -35,6 +35,8 @@ function save(key: string, value: unknown) {
   }
 }
 
+// Icons shown with the tab names in the phone tab bar.
+const TAB_ICONS: Record<string, string> = { start: "home", results: "chart", positions: "list", bills: "inbox", how: "help" };
 const VIEWS: View[] = ["start", "quiz", "results", "positions", "bills", "how"];
 
 function initialView(hasProfile: boolean): View {
@@ -129,12 +131,15 @@ export default function App() {
       <a className="skip-link" href="#main"
         onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>{t("app.skip")}</a>
       <header className="app-header">
-        <div className="brand"><Icon name="logo" /> {t("app.title")}</div>
+        <button className="brand" onClick={() => setView("start")} title={t("app.tabs.start")}>
+          <Icon name="logo" /> {t("app.title")}
+        </button>
         <nav aria-label="Main">
           {tabs.map((t) => (
             <button key={t.key} className="tab" aria-current={view === t.key ? "page" : undefined}
               disabled={t.needsProfile && !profile} onClick={() => setView(t.key)}>
-              {t.label}
+              <span className="tab-icon" aria-hidden="true"><Icon name={TAB_ICONS[t.key]} /></span>
+              <span className="tab-label">{t.label}</span>
             </button>
           ))}
         </nav>

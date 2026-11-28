@@ -19,7 +19,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 // Share of the left (negative) pole for a score in [-1, 1].
 const leftShare = (score: number) => (1 - score) / 2;
 
-export default function ResultsView({ meta, results, respondent, onEditPositions, onNewRandom }: Props) {
+export default function ResultsView({ meta, results, onEditPositions }: Props) {
   const { t } = useTranslation();
   const { profile } = results;
   // Parties highlighted on the compass and the Development strip (click again to deselect).
@@ -52,11 +52,9 @@ export default function ResultsView({ meta, results, respondent, onEditPositions
               : t("results.answered", {
                 answered: results.answered, total: profile.answers.length, set: t(`results.sets.${profile.question_set}`),
               })}
+            {" · "}{t("results.canChange")}{" "}
+            <button className="link-btn" onClick={() => onEditPositions()}>{t("app.tabs.positions")}</button>.
           </span>
-        </div>
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-          {respondent && <button className="btn btn-primary" onClick={onNewRandom}>{t("results.newRandom")}</button>}
-          <button className="btn" onClick={() => onEditPositions()}>{t("results.reviewPositions")}</button>
         </div>
       </div>
 

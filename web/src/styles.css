@@ -117,7 +117,7 @@ p { margin: 0 0 0.75rem; }
 .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; display: flex; align-items: center; gap: 0.5rem; }
 .brand svg { color: var(--color-accent); }
 nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
-main { max-width: 1440px; margin: 0 auto; padding: 1.25rem clamp(0.75rem, 2vw, 1.5rem); }
+main { margin: 0 auto; padding: 1.25rem clamp(1rem, 3.5vw, 3.5rem); }
 
 .grid { display: grid; gap: 1.25rem; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
@@ -629,33 +629,161 @@ kbd { font-family: inherit; font-size: 0.72em; padding: 0.05rem 0.35rem; border:
 .cloud-fade { transition: opacity 450ms ease, stroke-opacity 450ms ease, stroke-width 300ms ease; }
 @media (prefers-reduced-motion: reduce) { .cloud-fade { transition: none; } }
 
-/* Results carousel: one panel in front, neighbours peeking in faded. */
-.carousel { display: grid; gap: 0.6rem; }
+/* Results carousel: one panel in front, neighbours peeking in faded, wrapping around. */
+.carousel { display: grid; gap: 0.6rem; --carousel-gap: 1.25rem; }
 .carousel-nav { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
 .carousel-nav .icon-btn { font-size: 1.4rem; line-height: 1; }
-.carousel-nav .icon-btn:disabled { opacity: 0.35; cursor: default; }
 .carousel-tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: center; }
 .carousel-tabs .tab[aria-selected="true"] { background: var(--color-accent-soft); color: var(--color-accent); }
-.carousel-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  align-items: flex-start; padding: 0.25rem 7% 0.75rem; scrollbar-width: none; outline: none;
-  overflow-y: hidden; transition: height 300ms ease; box-sizing: content-box; }
-.carousel-track::-webkit-scrollbar { display: none; }
-.carousel-slide { flex: 0 0 86%; scroll-snap-align: center; min-width: 0; opacity: 0.35; transition: opacity 350ms ease; cursor: pointer; }
-.carousel-slide.active { opacity: 1; cursor: auto; }
+.carousel-stage { position: relative; overflow: hidden; outline: none; transition: height 300ms ease; touch-action: pan-y; padding-bottom: 0.5rem; }
+.carousel-slide { position: absolute; top: 0; left: 4%; width: 92%; cursor: pointer;
+  transition: transform 450ms cubic-bezier(.2,.7,.2,1), opacity 450ms ease; }
+.carousel-slide.active { cursor: auto; }
 .carousel-slide > * { margin: 0; }
-@media (max-width: 760px) { .carousel-track { padding: 0.25rem 4% 0.75rem; gap: 0.75rem; } .carousel-slide { flex-basis: 92%; } }
-@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } .carousel-slide { transition: none; } }
+@media (max-width: 760px) { .carousel { --carousel-gap: 0.75rem; } .carousel-slide { left: 3%; width: 94%; } }
+@media (prefers-reduced-motion: reduce) { .carousel-stage, .carousel-slide { transition: none; } }
 
-/* Bill Inbox: one month at a time, months listed at the side. */
-.bills-layout { display: grid; grid-template-columns: minmax(170px, 220px) 1fr; gap: 1rem; align-items: start; }
-.bill-months { position: sticky; top: 84px; padding: 0.5rem; display: grid; gap: 0.15rem; }
+/* Bill Inbox: one side panel (years sliding over to months), one bill per row. */
+.bills-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1rem; align-items: start; }
+.bill-nav { display: block; position: sticky; top: 84px; padding: 0; overflow: hidden; }
+.bill-nav-track { display: flex; width: 200%; flex-shrink: 0; transition: transform 320ms cubic-bezier(.2,.7,.2,1); }
+.bill-nav-track.months { transform: translateX(-50%); }
+.bill-nav-pane { width: 50%; display: grid; gap: 0.15rem; align-content: start; padding: 0.5rem; box-sizing: border-box; }
 .bill-months-title { padding: 0.25rem 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.bill-year { position: relative; padding-right: 2rem; }
+.bill-year .law-item-name { font-weight: 700; }
+.bill-nav-arrow { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--color-muted-fg); }
+.bill-nav-back { border: none; background: transparent; color: var(--color-accent); font-weight: 800; font-size: 1rem;
+  text-align: left; padding: 0.4rem 0.75rem; min-height: 40px; cursor: pointer; border-radius: 8px; }
+.bill-nav-back:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
 .bill-month-empty { padding: 0.35rem 0.75rem; }
 .bill-month-heading { margin: 0; text-transform: capitalize; }
-.bill-months .law-item-name { text-transform: capitalize; }
-@media (max-width: 760px) {
-  .bills-layout { grid-template-columns: 1fr; }
-  .bill-months { position: static; display: flex; flex-wrap: wrap; }
-  .bill-months .law-item { width: auto; }
-}
+.bill-nav .law-item-name { text-transform: capitalize; }
+.bill-list { display: grid; gap: 0.75rem; }
+@media (prefers-reduced-motion: reduce) { .bill-nav-track { transition: none; } }
+@media (max-width: 760px) { .bills-layout { grid-template-columns: 1fr; } .bill-nav { position: static; } }
 .carousel-slide:not(.active) { -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 75%, transparent); }
+
+/* Positions: categories down the left, the open one listing its topics. */
+.law-category + .law-category { border-top: 1px solid var(--color-border); }
+.law-category-name { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 0.5rem;
+  padding: 0.65rem 0.75rem; border: none; background: transparent; color: var(--color-fg); font-weight: 800; font-size: 1rem;
+  text-align: left; cursor: pointer; border-radius: 8px; min-height: 44px; }
+.law-category-name:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
+.law-category.open .law-category-name { color: var(--color-accent); }
+.law-category.open { padding-bottom: 0.4rem; }
+.law-category .law-item { padding-left: 1.1rem; }
+
+/* Start: the quiz card's content centred vertically too. */
+.start-options .quiz-card { justify-content: center; }
+
+/* Results: wider, shorter panels so each fits on screen. */
+.carousel-slide .position-viz .compare-svg.square { max-width: min(700px, calc(100vh - 330px)); }
+.carousel-slide .spider .compare-svg { max-width: min(780px, calc((100vh - 330px) * 1.17)); }
+.carousel-slide section[aria-labelledby="values-heading"] > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.9rem 1.5rem; }
+
+/* Bill Inbox: the side panel starts level with the first bill (the month heading sits above the bills only). */
+.bills-layout { grid-template-rows: auto 1fr; row-gap: 0.75rem; }
+.bills-layout > .bill-month { display: contents; }
+.bill-month-head { grid-column: 2; grid-row: 1; display: grid; gap: 0.25rem; }
+.bills-layout > .bill-nav { grid-column: 1; grid-row: 2; }
+.bills-layout .bill-list { grid-column: 2; grid-row: 2; }
+@media (max-width: 760px) {
+  .bills-layout { grid-template-rows: none; }
+  .bill-month-head, .bills-layout > .bill-nav, .bills-layout .bill-list { grid-column: 1; grid-row: auto; }
+}
+
+/* Expanded values: less zoom and several columns, so all five axes fit. */
+.expanded-shell:has(section[aria-labelledby="values-heading"]) { --zoom: 1.1; }
+section[aria-labelledby="values-heading"] > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.9rem 1.5rem; }
+.bills-layout .bill-list { margin: 0; align-self: start; }
+section[aria-labelledby="values-heading"] > .grid:has(.sub-axes) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+
+/* The logo is a button back to Start. */
+button.brand { border: none; background: none; padding: 0; color: inherit; font: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+button.brand:hover { color: var(--color-accent); }
+
+/* ---------------------------------------------------------------- */
+/* Phones                                                            */
+/* ---------------------------------------------------------------- */
+.tab-icon, .law-nav-toggle { display: none; }
+/* Bill Inbox panel: the hidden pane takes no height (no empty space under the shorter list). */
+.bill-nav-track { align-items: flex-start; }
+.bill-nav-track:not(.months) .bill-nav-pane:last-child, .bill-nav-track.months .bill-nav-pane:first-child { max-height: 0; overflow: hidden; }
+
+@media (max-width: 760px) {
+  /* Header: logo and the two icon buttons on top, country and language below; tabs move to a bottom bar. */
+  .app-header { position: static; display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 0.5rem; padding: 0.6rem 0.9rem; }
+  .app-header .brand { grid-column: 1 / 3; grid-row: 1; font-size: 1.05rem; }
+  .header-controls { display: contents; }
+  .header-controls > .ui-settings { grid-column: 3; grid-row: 1; }
+  .header-controls > .icon-btn { grid-column: 4; grid-row: 1; }
+  .header-controls > .lang-select:first-child { grid-column: 1 / 3; grid-row: 2; }
+  .header-controls > .lang-select:nth-child(2) { grid-column: 3 / 5; grid-row: 2; }
+  .header-controls > .lang-select { width: 100%; min-height: 40px; }
+  .app-header > nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0; overflow: visible; background: var(--color-card); border-top: 1px solid var(--color-border);
+    padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08); }
+  .app-header > nav .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+    min-height: 54px; padding: 0.3rem 0.1rem; font-size: 0.68rem; line-height: 1.1; white-space: normal; text-align: center; border-radius: 10px; }
+  .tab-icon { display: block; line-height: 0; }
+  main { padding: 0.9rem 0.85rem calc(84px + env(safe-area-inset-bottom)); }
+  .ui-panel { position: fixed; left: 4vw; right: 4vw; top: 64px; width: auto; max-height: calc(100vh - 160px); }
+
+  h1 { font-size: 1.45rem; }
+  .card { padding: 1rem; }
+  .page-head { gap: 0.25rem; }
+  /* Card headers: title on its own line when it doesn't fit, buttons wrap underneath. */
+  .card-header { flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .card-header .topic-actions { flex-wrap: wrap; }
+  /* Full-screen "Expand" adds nothing on a phone. */
+  .expand-btn { display: none; }
+
+  /* Results carousel: tabs in one swipeable row, no arrows (swipe or tap a tab). */
+  .carousel-nav .icon-btn { display: none; }
+  .carousel-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; max-width: 100%; }
+  .carousel-tabs::-webkit-scrollbar { display: none; }
+  .carousel-tabs .tab { white-space: nowrap; padding: 0.45rem 0.75rem; min-height: 40px; }
+  .carousel-slide { left: 2%; width: 96%; }
+  .carousel { --carousel-gap: 0.6rem; }
+  .position-layout { gap: 0.9rem; }
+  .position-viz { overflow-x: auto; }
+  .spider .compare-svg { min-width: 520px; }
+
+  /* Match lists: name and score on one line, bar and details underneath. */
+  .match-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label pct" "bar bar"; gap: 0.35rem 0.75rem; padding: 0.6rem 0; }
+  .match-label { grid-area: label; min-width: 0; }
+  .match-pct { grid-area: pct; }
+  .match-bar { grid-area: bar; }
+
+  /* Positions: the topic picker folds away; tracks scroll sideways instead of shrinking. */
+  .laws-layout { grid-template-columns: 1fr; gap: 0.75rem; }
+  .law-nav-toggle { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "cat arrow" "topic arrow"; text-align: left;
+    align-items: center; gap: 0.1rem 0.75rem; width: 100%; cursor: pointer; color: var(--color-fg); font: inherit; padding: 0.75rem 1rem; }
+  .law-nav-toggle > :nth-child(1) { grid-area: cat; }
+  .law-nav-toggle > :nth-child(2) { grid-area: topic; font-size: 1.05rem; }
+  .law-nav-toggle > :nth-child(3) { grid-area: arrow; font-size: 1.2rem; color: var(--color-accent); }
+  .law-nav { display: none; position: static !important; height: auto !important; max-height: none !important; }
+  .law-nav.open { display: block; }
+  .topic-card h2 { font-size: 1.25rem; }
+  .setting-row { flex-wrap: wrap; }
+  .law-track .track-row { overflow-x: auto; }
+  .law-track .track-row svg { min-width: 620px; }
+  .option .segmented.stance-buttons { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .option .segmented.stance-buttons button { width: 100%; padding: 0.4rem 0; }
+
+  /* Bill Inbox: panel above the bills; vote buttons share the row. */
+  .bill-footer { flex-wrap: wrap; gap: 0.5rem; }
+  .bill-card .card-header { flex-wrap: nowrap; align-items: flex-start; }
+  .bill-modal { width: 100vw; max-width: 100vw; max-height: 100vh; border-radius: 0; }
+
+  /* Start page. */
+  .ideology-family { grid-template-columns: 6.5rem 1fr; }
+  .quiz .card { padding: 1.1rem; }
+  .quiz .statement { font-size: 1.25rem; min-height: 4em; }
+}
+/* The carousel never grows wider than the page (its tab row scrolls instead). */
+.carousel { grid-template-columns: minmax(0, 1fr); }
+.carousel > * { min-width: 0; }
+/* Touch screens have no keyboard shortcuts: hide their hints. */
+@media (hover: none) { kbd { display: none; } }
